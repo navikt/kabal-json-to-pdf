@@ -12,6 +12,7 @@ val openHtmlToPdfVersion = "1.2.4"
 val kotlinxHtmlVersion = "0.12.0"
 val springDocVersion = "3.1.1"
 val klageKodeverkVersion = "3.3.8"
+val commonsIoVersion = "2.22.0"
 
 repositories {
     mavenCentral()
@@ -61,6 +62,12 @@ dependencies {
         exclude(group = "org.junit.vintage")
     }
     testImplementation("org.mockito:mockito-inline:5.2.0")
+
+    constraints {
+        implementation("commons-io:commons-io:$commonsIoVersion") {
+            because("CVE-2024-47554, pulled in transitively by openhtmltopdf-svg-support")
+        }
+    }
 }
 
 idea {
