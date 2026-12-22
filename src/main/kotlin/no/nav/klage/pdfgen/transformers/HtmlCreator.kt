@@ -10,6 +10,7 @@ import kotlinx.html.dom.createHTMLDocument
 import kotlinx.html.h1
 import kotlinx.html.h2
 import kotlinx.html.h3
+import kotlinx.html.h4
 import kotlinx.html.head
 import kotlinx.html.header
 import kotlinx.html.html
@@ -127,6 +128,10 @@ class HtmlCreator(
 
                 "h3" -> {
                     document.create.h3()
+                }
+
+                "h4" -> {
+                    document.create.h4()
                 }
 
                 "p" -> {
