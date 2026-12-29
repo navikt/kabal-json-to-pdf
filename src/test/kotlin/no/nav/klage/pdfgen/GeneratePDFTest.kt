@@ -2,8 +2,7 @@ package no.nav.klage.pdfgen
 
 import no.nav.klage.pdfgen.api.view.DocumentValidationResponse.DocumentValidationError
 import no.nav.klage.pdfgen.service.PDFGenService
-import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertTrue
+import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.DynamicTest
 import org.junit.jupiter.api.DynamicTest.dynamicTest
@@ -53,10 +52,9 @@ class GeneratePDFTest {
                         val jsonData = file.readText()
 
                         val errors = PDFGenService().validateDocumentContent(jsonData)
-                        assertTrue(
-                            errors.contains(DocumentValidationError.valueOf(expectedErrorCode)),
-                            "Expected validation errors to contain '$expectedErrorCode', but got $errors",
-                        )
+                        assertThat(errors)
+                            .describedAs("Expected validation errors to contain '$expectedErrorCode'")
+                            .contains(DocumentValidationError.valueOf(expectedErrorCode))
 
                         val data = PDFGenService().getPDFAsByteArray(json = jsonData, currentDate = TEST_DATE)
                         comparePdf(
@@ -76,11 +74,9 @@ class GeneratePDFTest {
 
         val errors = PDFGenService().validateDocumentContent(jsonData)
 
-        assertEquals(
-            setOf(DocumentValidationError.EMPTY_PLACEHOLDER, DocumentValidationError.EMPTY_REGELVERK),
-            errors,
-            "Expected both EMPTY_PLACEHOLDER and EMPTY_REGELVERK to be reported",
-        )
+        assertThat(errors)
+            .describedAs("Expected both EMPTY_PLACEHOLDER and EMPTY_REGELVERK to be reported")
+            .containsExactlyInAnyOrder(DocumentValidationError.EMPTY_PLACEHOLDER, DocumentValidationError.EMPTY_REGELVERK)
     }
 
     @TestFactory
@@ -90,10 +86,9 @@ class GeneratePDFTest {
                 val jsonData = file.readText()
 
                 val errors = PDFGenService().validateDocumentContent(jsonData)
-                assertTrue(
-                    errors.isEmpty(),
-                    "Expected no validation errors, but got $errors",
-                )
+                assertThat(errors)
+                    .describedAs("Expected no validation errors")
+                    .isEmpty()
 
                 val data = PDFGenService().getPDFAsByteArray(json = jsonData, currentDate = TEST_DATE)
                 comparePdf(

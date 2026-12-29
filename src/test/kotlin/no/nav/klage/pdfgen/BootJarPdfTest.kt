@@ -1,6 +1,6 @@
 package no.nav.klage.pdfgen
 
-import org.junit.jupiter.api.Assertions.assertEquals
+import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.DynamicTest
 import org.junit.jupiter.api.DynamicTest.dynamicTest
@@ -74,7 +74,9 @@ class BootJarPdfTest {
     @Test
     fun `openhtmltopdf reports no resource loading problems in boot jar`() {
         val problems = rendererOutput.lines().filter { it.contains("IO problem") }
-        assertEquals(emptyList<String>(), problems, "openhtmltopdf could not load resources from the boot jar")
+        assertThat(problems)
+            .describedAs("openhtmltopdf could not load resources from the boot jar")
+            .isEmpty()
     }
 
     private fun requiredSystemProperty(name: String): String =
