@@ -5,16 +5,11 @@ import com.openhtmltopdf.pdfboxout.visualtester.PdfVisualTester.PdfCompareResult
 import org.junit.jupiter.api.fail
 import java.nio.file.Files
 import java.nio.file.Path
-import java.time.LocalDate
 import java.util.Comparator
 import java.util.stream.Collectors
 import javax.imageio.ImageIO
 
 const val TEST_OUTPUT_PATH = "test-output"
-const val TEST_RESOURCES_PATH = "src/test/resources"
-const val TEST_JSON_TEST_DATA_PATH = "$TEST_RESOURCES_PATH/json-test-data"
-
-val TEST_DATE: LocalDate = LocalDate.of(2025, 6, 11)
 
 /**
  * Compares a rendered PDF against its expected snapshot.
@@ -31,6 +26,7 @@ fun comparePdf(
     resource: String,
     actualPdfBytes: ByteArray,
     outputSubfolder: String,
+    generatedPdfsFolder: String = "generated-pdfs",
 ) {
     // NIO's Path parser treats "/" as a valid separator on every platform (including Windows),
     // so [resource] can be resolved directly against a base path without manually splitting it
@@ -38,7 +34,7 @@ fun comparePdf(
     val outputFolder = Path.of(TEST_OUTPUT_PATH, outputSubfolder, resource)
 
     // Always write actual PDF
-    val generatedPdfPath = Path.of("generated-pdfs", "$resource.pdf")
+    val generatedPdfPath = Path.of(generatedPdfsFolder, "$resource.pdf")
     Files.createDirectories(generatedPdfPath.parent)
     Files.write(generatedPdfPath, actualPdfBytes)
 

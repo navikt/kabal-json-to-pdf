@@ -158,6 +158,20 @@ tasks.withType<Test> {
         showCauses = true
         showStackTraces = false
     }
+
+    // BootJarPdfTest renders PDFs from inside the packaged app.jar, as in production.
+    val bootJar = tasks.named<org.springframework.boot.gradle.tasks.bundling.BootJar>("bootJar")
+    val testClassesDirs = sourceSets["test"].output.classesDirs
+    dependsOn(bootJar)
+    inputs.files(bootJar)
+    jvmArgumentProviders.add(
+        CommandLineArgumentProvider {
+            listOf(
+                "-Dboot-jar.path=${bootJar.get().archiveFile.get().asFile.absolutePath}",
+                "-Dtest-classes.dirs=${testClassesDirs.files.joinToString(",")}",
+            )
+        },
+    )
 }
 
 tasks.getByName<org.springframework.boot.gradle.tasks.bundling.BootJar>("bootJar") {
